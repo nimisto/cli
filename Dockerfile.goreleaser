@@ -1,0 +1,10 @@
+# Release image, assembled by GoReleaser. dockers_v2 lays out the build context
+# per platform, hence TARGETPLATFORM in the COPY.
+FROM alpine:3.23.8
+
+RUN apk add --no-cache ca-certificates
+
+ARG TARGETPLATFORM
+COPY ${TARGETPLATFORM}/nimisto /usr/local/bin/nimisto
+
+ENTRYPOINT ["nimisto"]
